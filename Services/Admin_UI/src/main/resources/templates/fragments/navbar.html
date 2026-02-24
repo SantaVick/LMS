@@ -1,0 +1,75 @@
+<!-- src/main/resources/templates/fragments/navbar.html -->
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-light bg-light border-bottom" xmlns:sec="http://www.w3.org/1999/xhtml">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/public/courses}">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/public/about}">About</a>
+        </li>
+
+        <!-- Student Navigation -->
+        <li class="nav-item" sec:authorize="hasRole('STUDENT')">
+          <a class="nav-link" th:href="@{/student/enrollments}">Enrollments</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('STUDENT')">
+          <a class="nav-link" th:href="@{/student/assessments}">Assessments</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('STUDENT')">
+          <a class="nav-link" th:href="@{/student/discussions}">Discussions</a>
+        </li>
+
+        <!-- Instructor Navigation -->
+        <li class="nav-item" sec:authorize="hasRole('INSTRUCTOR')">
+          <a class="nav-link" th:href="@{/instructor/courses}">My Courses</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('INSTRUCTOR')">
+          <a class="nav-link" th:href="@{/instructor/assessments}">Assessments</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('INSTRUCTOR')">
+          <a class="nav-link" th:href="@{/instructor/progress}">Progress</a>
+        </li>
+
+        <!-- Admin Navigation -->
+        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+          <a class="nav-link" th:href="@{/admin/users}">Users</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+          <a class="nav-link" th:href="@{/admin/roles}">Roles</a>
+        </li>
+        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+          <a class="nav-link" th:href="@{/admin/analytics}">Analytics</a>
+        </li>
+      </ul>
+
+      <div class="d-flex">
+        <a th:href="@{/student/notifications}" class="btn btn-outline-primary btn-sm me-2"
+           sec:authorize="hasRole('STUDENT')">
+          <i class="bi bi-bell"></i>
+          <span class="badge bg-danger notification-count">0</span>
+        </a>
+        <a th:href="@{/instructor/notifications}" class="btn btn-outline-primary btn-sm me-2"
+           sec:authorize="hasRole('INSTRUCTOR')">
+          <i class="bi bi-bell"></i>
+          <span class="badge bg-danger notification-count">0</span>
+        </a>
+        <form class="d-flex" th:action="@{/public/courses}" method="get">
+          <input class="form-control me-2" type="search" placeholder="Search courses..."
+                 aria-label="Search" name="q">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>

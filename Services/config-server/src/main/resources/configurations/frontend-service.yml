@@ -1,0 +1,30 @@
+server:
+  port: 8001
+gateway:
+  url: http://localhost:8222
+
+spring:
+  thymeleaf:
+    cache: false
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: lms-frontend
+            client-secret: gWpGd69hzY1xR59q5YVnMhsfLi9UKBNe
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8001/login/oauth2/code/keycloak
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:9098/realms/lms-realm
+
+# Logging
+logging:
+  level:
+    com.lms.frontend: DEBUG
+    org.springframework.web: INFO
+  file:
+    name: logs/frontend-service.log

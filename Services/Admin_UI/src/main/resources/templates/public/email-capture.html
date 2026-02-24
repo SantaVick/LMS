@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - LearnHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+    .signup-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    .signup-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .signup-card p {
+      color: #6c757d;
+      margin-bottom: 2rem;
+    }
+    .signup-btn {
+      background: linear-gradient(135deg, #4361ee, #3bc9db);
+      border: none;
+      color: white;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      width: 100%;
+      transition: transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .signup-btn:hover {
+      transform: scale(1.05);
+      text-decoration: none;
+      color: white;
+    }
+    .footer-text {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    .footer-text a {
+      color: #4361ee;
+      text-decoration: none;
+    }
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+    .signup-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #4361ee;
+    }
+  </style>
+</head>
+<body>
+
+<div class="signup-card">
+  <div class="signup-icon">
+    <i class="bi bi-person-plus"></i>
+  </div>
+
+  <h2>Create Your Account</h2>
+  <p>Start your learning journey with free access to all courses!</p>
+
+  <!-- Keycloak Registration Redirect -->
+  <a class="signup-btn"
+     href="http://localhost:9098/realms/lms-realm/protocol/openid-connect/registrations?client_id=lms-frontendt&response_type=code&redirect_uri=http://localhost:8082/login/oauth2/code/keycloak">
+    <i class="bi bi-person-plus"></i> Sign Up with LearnHub
+  </a>
+
+  <!-- Keycloak Login Redirect -->
+  <a class="signup-btn"
+     href="http://localhost:9098/realms/lms-realm/protocol/openid-connect/auth?client_id=lms-frontend&response_type=code&redirect_uri=http://localhost:8082/login/oauth2/code/keycloak">
+    <i class="bi bi-box-arrow-in-right"></i> Login
+  </a>
+
+  <div class="footer-text">
+    By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+  </div>
+</div>
+
+</body>
+</html>

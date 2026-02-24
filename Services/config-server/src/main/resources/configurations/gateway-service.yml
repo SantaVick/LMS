@@ -1,0 +1,86 @@
+server:
+  port: 8222
+
+spring:
+  cloud:
+    gateway:
+      routes:
+
+        # ================= AUTH SERVICE =================
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**,/api/v1/auth/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+
+        # ================= USER SERVICE =================
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users, /api/v1/users/**
+
+
+        # ================= COURSE SERVICE =================
+        - id: course-service
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 40
+                redis-rate-limiter.burstCapacity: 80
+            - AddRequestHeader=X-Service-Name,course-service
+
+        # ================= ASSESSMENT SERVICE =================
+        - id: assessment-service
+          uri: lb://ASSESSMENT-SERVICE
+          predicates:
+            - Path=/api/assessments/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+            - AddRequestHeader=X-Service-Name,assessment-service
+
+        # ================= DISCUSSION SERVICE =================
+        - id: discussion-service
+          uri: lb://DISCUSSION-SERVICE
+          predicates:
+            - Path=/api/forums/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 50
+                redis-rate-limiter.burstCapacity: 100
+            - AddRequestHeader=X-Service-Name,discussion-service
+
+        # ================= NOTIFICATION SERVICE =================
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/v1/notifications/**
+
+        # ================= ANALYTICS SERVICE =================
+        - id: analytics-service
+          uri: lb://ANALYTICS-SERVICE
+          predicates:
+            - Path=/analytics/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 50
+                redis-rate-limiter.burstCapacity: 100
+            - AddRequestHeader=X-Service-Name,analytics-service
+
+        # ================= FRONTEND SERVICE =================
+        - id: frontend-service
+          uri: lb://FRONTEND-SERVICE
+          predicates:
+            - Path=/, /login, /logout, /dashboard/**, /admin/**, /instructor/**, /student/**
+

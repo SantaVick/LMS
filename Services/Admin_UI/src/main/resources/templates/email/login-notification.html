@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Login Detected</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            border: 1px solid #e0e0e0;
+        }
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🔐 New Login Detected</h1>
+</div>
+
+<div class="content">
+    <h2>Hello <span th:text="${userName}">User</span>!</h2>
+
+    <p>We noticed a new login to your account. Here are the details:</p>
+
+    <div class="info-box">
+        <p><strong>📅 Date & Time:</strong> <span th:text="${loginTime}">January 1, 2024 10:30 AM</span></p>
+        <p><strong>💻 Device:</strong> <span th:text="${deviceInfo}">Chrome on Windows</span></p>
+        <p><strong>📍 Location:</strong> <span th:text="${location}">New York, USA</span></p>
+        <p><strong>🌐 IP Address:</strong> <span th:text="${ipAddress}">192.168.1.1</span></p>
+    </div>
+
+    <div th:if="${isNewDevice}" class="warning">
+        ⚠️ This login was from a new device. If this wasn't you, please secure your account immediately.
+    </div>
+
+    <p>If this was you, no further action is needed. If you don't recognize this activity, please:</p>
+    <a href="#" class="button">Secure Your Account</a>
+
+    <div class="footer">
+        <p>This is an automated message from your learning platform.</p>
+        <p>© 2024 Your Company. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>

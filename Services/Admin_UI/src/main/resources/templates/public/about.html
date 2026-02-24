@@ -1,0 +1,131 @@
+<!-- src/main/resources/templates/public/about.html -->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/head :: head">
+    <title>About LMS</title>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="display-4 text-center mb-4">About Our Learning Platform</h1>
+            <p class="lead text-center mb-5">
+                Empowering learners and educators through innovative technology
+            </p>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-3">Our Mission</h2>
+                    <p>
+                        We believe that education should be accessible, engaging, and effective
+                        for everyone. Our Learning Management System is designed to break down
+                        barriers to quality education and create meaningful learning experiences.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5">
+                                <i class="bi bi-people-fill text-primary me-2"></i>
+                                For Students
+                            </h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Self-paced learning
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Interactive course content
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Progress tracking
+                                </li>
+                                <li>
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Peer collaboration
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5">
+                                <i class="bi bi-person-badge text-primary me-2"></i>
+                                For Instructors
+                            </h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Course management tools
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Assessment creation
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Student progress analytics
+                                </li>
+                                <li>
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Communication tools
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-3">Our Features</h2>
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-laptop display-4 text-primary mb-3"></i>
+                            <h4 class="h5">Responsive Design</h4>
+                            <p class="small">Access from any device, anywhere</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                            <h4 class="h5">Secure Platform</h4>
+                            <p class="small">Enterprise-grade security</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-graph-up display-4 text-primary mb-3"></i>
+                            <h4 class="h5">Advanced Analytics</h4>
+                            <p class="small">Data-driven insights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h2 class="h3 mb-3">Ready to Get Started?</h2>
+                <p class="mb-4">Join thousands of learners and educators on our platform</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a th:href="@{/public/email-capture}" class="btn btn-primary btn-lg">
+                        Start Learning
+                    </a>
+                    <a th:href="@{/public/courses}" class="btn btn-outline-primary btn-lg">
+                        Browse Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

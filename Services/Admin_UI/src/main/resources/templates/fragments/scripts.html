@@ -1,0 +1,16 @@
+<th:block th:fragment="scripts"
+          xmlns:th="http://www.thymeleaf.org"
+          xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <script th:src="@{/js/analytics-charts.js}" sec:authorize="hasAnyRole('STUDENT','INSTRUCTOR','ADMIN')"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+            const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            popoverTriggerList.map(el => new bootstrap.Popover(el));
+        });
+    </script>
+</th:block>

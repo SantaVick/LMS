@@ -1,0 +1,47 @@
+<!-- src/main/resources/templates/fragments/header.html -->
+<header class="bg-primary text-white" xmlns:sec="http://www.w3.org/1999/xhtml">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex align-items-center">
+                <a th:href="@{/}" class="text-white text-decoration-none d-flex align-items-center">
+                    <img th:src="@{/images/logo.svg}" alt="LMS Logo" height="40" class="me-2">
+                    <h1 class="h4 mb-0">Learning Management System</h1>
+                </a>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="me-3" sec:authorize="isAuthenticated()">
+                    Welcome, <span sec:authentication="name"></span>
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-light btn-sm dropdown-toggle" type="button"
+                            id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                        <li sec:authorize="!isAuthenticated()">
+                            <a class="dropdown-item" th:href="@{/auth/login}">Login</a>
+                        </li>
+                        <li sec:authorize="isAuthenticated()">
+                            <a class="dropdown-item" th:href="@{/dashboard}">Dashboard</a>
+                        </li>
+                        <li sec:authorize="hasRole('STUDENT')">
+                            <a class="dropdown-item" th:href="@{/student/courses}">My Courses</a>
+                        </li>
+                        <li sec:authorize="hasRole('INSTRUCTOR')">
+                            <a class="dropdown-item" th:href="@{/instructor/courses}">Manage Courses</a>
+                        </li>
+                        <li sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item" th:href="@{/admin/users}">Admin Panel</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li sec:authorize="isAuthenticated()">
+                            <form th:action="@{/logout}" method="post" class="mb-0">
+                                <button type="submit" class="dropdown-item">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

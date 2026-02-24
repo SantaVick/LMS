@@ -1,0 +1,36 @@
+<!-- src/main/resources/templates/auth/session-expired.html -->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title>Session Expired</title>
+</head>
+<body class="auth-page">
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <i class="bi bi-clock-history display-4 text-warning"></i>
+            <h2 class="mt-3">Session Expired</h2>
+            <p class="text-muted">Your session has expired due to inactivity</p>
+        </div>
+
+        <div class="text-center">
+            <p>
+                For security reasons, your session has expired.
+                Please login again to continue.
+            </p>
+
+            <div class="mt-4">
+                <a th:href="@{/auth/login}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login Again
+                </a>
+            </div>
+
+            <div class="mt-4">
+                <a th:href="@{/}" class="text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i>Return to home page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

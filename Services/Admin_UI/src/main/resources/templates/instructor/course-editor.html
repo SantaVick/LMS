@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Edit Course - ' + ${courseId}">Edit Course - LearnHub</title>
+
+    <!-- CSRF Meta Tags -->
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            padding: 0.75rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-greeting {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.375rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            margin-top: 60px;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 260px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .instructor-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .instructor-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .instructor-info h4 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .instructor-info p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s;
+            gap: 12px;
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #28a745;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 30px;
+            background-color: #f8f9fa;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Content Header */
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .content-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .breadcrumb {
+            margin: 10px 0 0 0;
+            padding: 0;
+            background: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+        }
+
+        .breadcrumb a {
+            color: #28a745;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6c757d;
+            border: 1px solid #ced4da;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Editor Tabs */
+        .editor-tabs {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+            margin-bottom: 80px;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 5px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background: none;
+            color: #6c757d;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #e9ecef;
+            color: #28a745;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 25px;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Editor Sections */
+        .editor-section {
+            margin-bottom: 30px;
+        }
+
+        .editor-section h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Curriculum */
+        .curriculum-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .section-name {
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            background: none;
+            width: 100%;
+        }
+
+        .section-name:hover {
+            border-color: #ced4da;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #e9ecef;
+            color: #28a745;
+        }
+
+        .lecture-list {
+            margin-top: 10px;
+            margin-left: 30px;
+        }
+
+        .lecture-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .lecture-drag {
+            cursor: move;
+            color: #6c757d;
+        }
+
+        .lecture-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #28a745;
+        }
+
+        .lecture-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lecture-title {
+            flex: 1;
+            border: 1px solid transparent;
+            padding: 5px;
+            background: none;
+        }
+
+        .lecture-title:hover {
+            border-color: #ced4da;
+        }
+
+        .lecture-duration {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .lecture-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .add-content-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #28a745;
+            border: 1px solid #28a745;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Pricing */
+        .pricing-option {
+            margin-bottom: 15px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-label:hover {
+            background: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        .radio-content {
+            flex: 1;
+        }
+
+        .radio-content strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .radio-content p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Media */
+        .thumbnail-upload {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .current-thumbnail {
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        .upload-controls {
+            flex: 1;
+        }
+
+        .upload-hint {
+            margin-top: 10px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .video-upload {
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-upload input {
+            flex: 1;
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            margin-bottom: 15px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-label span {
+            color: #495057;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            background: #fff5f5;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .danger-zone h4 {
+            margin: 0 0 15px 0;
+            color: #dc3545;
+        }
+
+        .danger-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .danger-action strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .danger-action p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* Save Bar */
+        .save-bar {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 260px;
+            background: white;
+            padding: 15px 30px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 900;
+        }
+
+        .save-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+        }
+
+        .save-status i {
+            font-size: 1.2rem;
+        }
+
+        .save-status i.bi-check-circle {
+            color: #28a745;
+        }
+
+        .save-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #28a745;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.5;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        .text-center { text-align: center; }
+        .text-muted { color: #6c757d; }
+        .mt-3 { margin-top: 1rem; }
+        .mb-3 { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="main-header">
+    <div class="header-container">
+        <a th:href="@{/}" class="logo">
+            <div class="logo-icon">LMS</div>
+            <span>LearnHub</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="bi bi-list"></i>
+        </button>
+        <nav class="nav-links" id="navLinks">
+            <a th:href="@{/}" class="nav-link">Home</a>
+            <a th:href="@{/public/courses}" class="nav-link">Courses</a>
+            <div class="auth-buttons">
+                    <span class="user-greeting" sec:authorize="isAuthenticated()">
+                        <i class="bi bi-person-circle"></i>
+                        <span sec:authentication="name"></span>
+                    </span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="instructor-profile">
+                <div class="instructor-avatar" id="instructorAvatar">
+                    <span id="userInitials">SJ</span>
+                </div>
+                <div class="instructor-info">
+                    <h4 id="userName">Dr. Sarah Johnson</h4>
+                    <p id="userTitle">Instructor</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a th:href="@{/instructor/dashboard}" class="nav-item">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a th:href="@{/instructor/courses}" class="nav-item active">
+                <i class="bi bi-journals"></i>
+                <span>My Courses</span>
+            </a>
+            <a th:href="@{/instructor/assessments}" class="nav-item">
+                <i class="bi bi-file-text"></i>
+                <span>Assessments</span>
+            </a>
+            <a th:href="@{/instructor/students}" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>My Students</span>
+            </a>
+            <a th:href="@{/instructor/analytics}" class="nav-item">
+                <i class="bi bi-bar-chart"></i>
+                <span>Analytics</span>
+            </a>
+            <a th:href="@{/instructor/discussions}" class="nav-item">
+                <i class="bi bi-chat-dots"></i>
+                <span>Discussions</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Alerts -->
+        <div class="alert alert-danger" id="errorAlert" style="display: none;">
+            <span id="errorMessage"></span>
+            <button class="btn-close" onclick="this.parentElement.style.display='none'">&times;</button>
+        </div>
+        <div class="alert alert-success" id="successAlert" style="display: none;">
+            <span id="successMessage"></span>
+            <button class="btn-close" onclick="this.parentElement.style.display='none'">&times;</button>
+        </div>
+
+        <div class="content-header">
+            <div>
+                <div class="breadcrumb">
+                    <a th:href="@{/instructor/courses}">My Courses</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span id="courseTitle">Edit Course</span>
+                </div>
+                <h1 id="pageTitle">Edit Course: <span id="courseName">Python Programming Masterclass</span></h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="previewCourse()">
+                    <i class="bi bi-eye"></i> Preview
+                </button>
+                <button class="btn-primary" onclick="saveCourse()" id="saveBtn">
+                    <i class="bi bi-check-circle"></i> Save Changes
+                </button>
+            </div>
+        </div>
+
+        <!-- Course Editor Tabs -->
+        <div class="editor-tabs">
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchEditorTab('basic')">
+                    <i class="bi bi-info-circle"></i> Basic Info
+                </button>
+                <button class="tab-btn" onclick="switchEditorTab('curriculum')">
+                    <i class="bi bi-list-ul"></i> Curriculum
+                </button>
+                <button class="tab-btn" onclick="switchEditorTab('pricing')">
+                    <i class="bi bi-tag"></i> Pricing
+                </button>
+                <button class="tab-btn" onclick="switchEditorTab('media')">
+                    <i class="bi bi-images"></i> Media
+                </button>
+                <button class="tab-btn" onclick="switchEditorTab('settings')">
+                    <i class="bi bi-gear"></i> Settings
+                </button>
+            </div>
+
+            <!-- Basic Info Tab -->
+            <div id="basic" class="tab-pane active">
+                <div class="editor-section">
+                    <h3>Basic Information</h3>
+                    <form id="courseBasicForm">
+                        <input type="hidden" id="courseId" th:value="${courseId}">
+
+                        <div class="form-group">
+                            <label>Course Title <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="courseTitleInput"
+                                   placeholder="e.g., Python Programming Masterclass">
+                            <small class="form-text">Title should be descriptive and engaging</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course Subtitle <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="courseSubtitle"
+                                   placeholder="Brief description of your course">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course Description <span class="required">*</span></label>
+                            <textarea class="form-control" id="courseDescription" rows="6"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category <span class="required">*</span></label>
+                                <select class="form-control" id="courseCategory">
+                                    <option value="">Select a category</option>
+                                    <option value="programming">Programming</option>
+                                    <option value="web-dev">Web Development</option>
+                                    <option value="data-science">Data Science</option>
+                                    <option value="design">Design</option>
+                                    <option value="business">Business</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Level <span class="required">*</span></label>
+                                <select class="form-control" id="courseLevel">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="all">All Levels</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Duration (weeks)</label>
+                                <input type="number" class="form-control" id="courseDuration" min="1" max="52">
+                            </div>
+                            <div class="form-group">
+                                <label>Estimated Effort (hours/week)</label>
+                                <input type="number" class="form-control" id="courseEffort" min="1" max="40">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course Tags</label>
+                            <input type="text" class="form-control" id="courseTags"
+                                   placeholder="Separate with commas">
+                            <small class="form-text">Tags help students find your course</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Curriculum Tab -->
+            <div id="curriculum" class="tab-pane">
+                <div class="editor-section">
+                    <div class="section-header">
+                        <h3>Course Curriculum</h3>
+                        <button class="btn-primary" onclick="addSection()">
+                            <i class="bi bi-plus-circle"></i> Add Section
+                        </button>
+                    </div>
+
+                    <div class="curriculum-list" id="curriculumList">
+                        <!-- Sections will be loaded here -->
+                        <div class="text-center py-4">
+                            <div class="spinner"></div>
+                            <p class="text-muted mt-3">Loading curriculum...</p>
+                        </div>
+                    </div>
+
+                    <div class="add-content-buttons">
+                        <button class="btn-outline" onclick="addQuiz()">
+                            <i class="bi bi-question-circle"></i> Add Quiz
+                        </button>
+                        <button class="btn-outline" onclick="addAssignment()">
+                            <i class="bi bi-file-text"></i> Add Assignment
+                        </button>
+                        <button class="btn-outline" onclick="addResource()">
+                            <i class="bi bi-folder"></i> Add Resource
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Tab -->
+            <div id="pricing" class="tab-pane">
+                <div class="editor-section">
+                    <h3>Course Pricing</h3>
+                    <div class="pricing-option">
+                        <label class="radio-label">
+                            <input type="radio" name="pricing" value="free" id="pricingFree">
+                            <div class="radio-content">
+                                <strong>Free Course</strong>
+                                <p>Make this course available to everyone at no cost</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="pricing-option">
+                        <label class="radio-label">
+                            <input type="radio" name="pricing" value="paid" id="pricingPaid">
+                            <div class="radio-content">
+                                <strong>Paid Course</strong>
+                                <p>Set a price for your course</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="form-group" id="priceField" style="display: none;">
+                        <label>Price ($)</label>
+                        <input type="number" class="form-control" id="coursePrice" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Tab -->
+            <div id="media" class="tab-pane">
+                <div class="editor-section">
+                    <h3>Course Thumbnail</h3>
+                    <div class="thumbnail-upload">
+                        <div class="current-thumbnail" id="thumbnailPreview"
+                             style="background: linear-gradient(135deg, #4361ee, #3a0ca3);">
+                            <i class="bi bi-image"></i>
+                        </div>
+                        <div class="upload-controls">
+                            <input type="file" id="thumbnailInput" accept="image/*" style="display: none;">
+                            <button class="btn-secondary" onclick="document.getElementById('thumbnailInput').click()">
+                                <i class="bi bi-upload"></i> Upload Image
+                            </button>
+                            <p class="upload-hint">Recommended size: 1280x720 pixels (16:9 ratio)</p>
+                        </div>
+                    </div>
+
+                    <h3>Promotional Video</h3>
+                    <div class="video-upload">
+                        <input type="text" class="form-control" id="promoVideo"
+                               placeholder="Enter YouTube or Vimeo URL">
+                        <button class="btn-secondary" onclick="previewVideo()">Preview</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-pane">
+                <div class="editor-section">
+                    <h3>Course Settings</h3>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allowDiscussions" checked>
+                            <span>Allow course discussion forum</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="enableQA" checked>
+                            <span>Enable Q&A section</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="publicCourse" checked>
+                            <span>Show course to public</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="requireApproval">
+                            <span>Require enrollment approval</span>
+                        </label>
+                    </div>
+
+                    <h3>Certificate Settings</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="issueCertificate" checked>
+                            <span>Issue certificate upon completion</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="danger-zone">
+                    <h4>Danger Zone</h4>
+                    <div class="danger-action">
+                        <div>
+                            <strong>Delete this course</strong>
+                            <p>Once you delete a course, there is no going back. This action cannot be undone.</p>
+                        </div>
+                        <button class="btn-danger" onclick="deleteCourse()">Delete Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Bar -->
+        <div class="save-bar">
+            <div class="save-status" id="saveStatus">
+                <i class="bi bi-check-circle"></i>
+                <span>All changes saved</span>
+            </div>
+            <div class="save-actions">
+                <button class="btn-secondary" onclick="previewCourse()">
+                    <i class="bi bi-eye"></i> Preview
+                </button>
+                <button class="btn-primary" onclick="saveCourse()">
+                    <i class="bi bi-check-circle"></i> Save Course
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/apiClient.js}"></script>
+
+<script>
+    let activeTab = 'basic';
+    let autoSaveTimer;
+    let courseId = document.getElementById('courseId').value;
+    let courseData = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUserInfo();
+        loadCourseData();
+        initializeAutoSave();
+
+        // Check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('success')) {
+            showSuccess(urlParams.get('success'));
+        }
+        if (urlParams.has('error')) {
+            showError(urlParams.get('error'));
+        }
+    });
+
+    async function loadUserInfo() {
+        try {
+            if (!window.apiClient) {
+                throw new Error('API client not available');
+            }
+
+            const userInfo = await window.apiClient.getCurrentUser();
+            if (userInfo) {
+                const fullName = userInfo.name || 'Instructor';
+                document.getElementById('userName').textContent = fullName;
+
+                const nameParts = fullName.split(' ');
+                const initials = nameParts.map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                document.getElementById('userInitials').textContent = initials || 'IN';
+
+                document.getElementById('userTitle').textContent = userInfo.title || 'Instructor';
+            }
+        } catch (error) {
+            console.error('Failed to load user info:', error);
+        }
+    }
+
+    async function loadCourseData() {
+        try {
+            if (!courseId) {
+                // Creating new course
+                document.getElementById('pageTitle').textContent = 'Create New Course';
+                document.getElementById('courseTitle').textContent = 'New Course';
+                document.getElementById('courseName').textContent = 'New Course';
+                return;
+            }
+
+            const course = await window.apiClient.getCourseById(courseId);
+            courseData = course;
+
+            // Update page title
+            document.getElementById('pageTitle').textContent = `Edit Course: ${course.title}`;
+            document.getElementById('courseTitle').textContent = `Edit Course: ${course.title}`;
+            document.getElementById('courseName').textContent = course.title;
+
+            // Fill basic info
+            document.getElementById('courseTitleInput').value = course.title || '';
+            document.getElementById('courseSubtitle').value = course.subtitle || '';
+            document.getElementById('courseDescription').value = course.description || '';
+            document.getElementById('courseCategory').value = course.category || '';
+            document.getElementById('courseLevel').value = course.level || 'beginner';
+            document.getElementById('courseDuration').value = course.duration || 8;
+            document.getElementById('courseEffort').value = course.effort || 5;
+            document.getElementById('courseTags').value = course.tags ? course.tags.join(', ') : '';
+
+            // Fill pricing
+            if (course.price === 0) {
+                document.getElementById('pricingFree').checked = true;
+            } else {
+                document.getElementById('pricingPaid').checked = true;
+                document.getElementById('priceField').style.display = 'block';
+                document.getElementById('coursePrice').value = course.price || 0;
+            }
+
+            // Fill media
+            if (course.thumbnail) {
+                document.getElementById('thumbnailPreview').style.backgroundImage = `url(${course.thumbnail})`;
+                document.getElementById('thumbnailPreview').innerHTML = '';
+            }
+            document.getElementById('promoVideo').value = course.promoVideo || '';
+
+            // Fill settings
+            document.getElementById('allowDiscussions').checked = course.allowDiscussions !== false;
+            document.getElementById('enableQA').checked = course.enableQA !== false;
+            document.getElementById('publicCourse').checked = course.isPublic !== false;
+            document.getElementById('requireApproval').checked = course.requireApproval || false;
+            document.getElementById('issueCertificate').checked = course.issueCertificate !== false;
+
+            // Load curriculum
+            loadCurriculum(course.sections || []);
+
+        } catch (error) {
+            console.error('Failed to load course:', error);
+            showError('Failed to load course data: ' + error.message);
+        }
+    }
+
+    function loadCurriculum(sections) {
+        const container = document.getElementById('curriculumList');
+
+        if (!sections || sections.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="bi bi-list-ul" style="font-size: 48px; color: #6c757d;"></i>
+                    <p class="text-muted mt-3">No sections yet. Add your first section!</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = sections.map((section, sectionIndex) => `
+            <div class="curriculum-section" data-section-index="${sectionIndex}">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="bi bi-grip-vertical"></i>
+                        <input type="text" value="${escapeHtml(section.title)}"
+                               class="section-name" onchange="updateSection(${sectionIndex}, this.value)">
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn-icon" onclick="addLecture(${sectionIndex})">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button class="btn-icon" onclick="duplicateSection(${sectionIndex})">
+                            <i class="bi bi-files"></i>
+                        </button>
+                        <button class="btn-icon" onclick="deleteSection(${sectionIndex})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lecture-list" id="lectures-${sectionIndex}">
+                    ${section.lectures.map((lecture, lectureIndex) => `
+                        <div class="lecture-item" data-lecture-index="${lectureIndex}">
+                            <div class="lecture-drag">
+                                <i class="bi bi-grip-vertical"></i>
+                            </div>
+                            <div class="lecture-icon">
+                                <i class="bi bi-${lecture.type === 'quiz' ? 'question-circle' : 'play-circle'}"></i>
+                            </div>
+                            <div class="lecture-info">
+                                <input type="text" value="${escapeHtml(lecture.title)}"
+                                       class="lecture-title" onchange="updateLecture(${sectionIndex}, ${lectureIndex}, this.value)">
+                                <span class="lecture-duration">${lecture.duration || '0:00'}</span>
+                            </div>
+                            <div class="lecture-actions">
+                                <button class="btn-icon" onclick="editLecture(${sectionIndex}, ${lectureIndex})">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn-icon" onclick="deleteLecture(${sectionIndex}, ${lectureIndex})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Switch editor tabs
+    function switchEditorTab(tabId) {
+        activeTab = tabId;
+
+        // Hide all tab panes
+        document.querySelectorAll('.tab-pane').forEach(pane => {
+            pane.classList.remove('active');
+        });
+
+        // Remove active class from all tab buttons
+        document.querySelectorAll('.editor-tabs .tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Show selected tab pane
+        document.getElementById(tabId).classList.add('active');
+
+        // Add active class to clicked button
+        event.currentTarget.classList.add('active');
+    }
+
+    // Curriculum functions
+    function addSection() {
+        const container = document.getElementById('curriculumList');
+        const sectionIndex = document.querySelectorAll('.curriculum-section').length;
+
+        const newSection = document.createElement('div');
+        newSection.className = 'curriculum-section';
+        newSection.innerHTML = `
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="bi bi-grip-vertical"></i>
+                    <input type="text" value="New Section" class="section-name">
+                </div>
+                <div class="section-actions">
+                    <button class="btn-icon" onclick="addLecture(${sectionIndex})">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                    <button class="btn-icon" onclick="deleteSection(this)">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lecture-list" id="lectures-${sectionIndex}"></div>
+        `;
+
+        container.appendChild(newSection);
+        triggerAutoSave();
+    }
+
+    function addLecture(sectionIndex) {
+        const lectureList = document.getElementById(`lectures-${sectionIndex}`);
+        const lectureIndex = lectureList.children.length;
+
+        const newLecture = document.createElement('div');
+        newLecture.className = 'lecture-item';
+        newLecture.innerHTML = `
+            <div class="lecture-drag">
+                <i class="bi bi-grip-vertical"></i>
+            </div>
+            <div class="lecture-icon">
+                <i class="bi bi-play-circle"></i>
+            </div>
+            <div class="lecture-info">
+                <input type="text" value="New Lecture" class="lecture-title">
+                <span class="lecture-duration">0:00</span>
+            </div>
+            <div class="lecture-actions">
+                <button class="btn-icon" onclick="editLecture(this)">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn-icon" onclick="deleteLecture(this)">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        `;
+
+        lectureList.appendChild(newLecture);
+        triggerAutoSave();
+    }
+
+    function updateSection(sectionIndex, title) {
+        // Update section title in data
+        triggerAutoSave();
+    }
+
+    function updateLecture(sectionIndex, lectureIndex, title) {
+        // Update lecture title in data
+        triggerAutoSave();
+    }
+
+    function duplicateSection(button) {
+        const section = button.closest('.curriculum-section');
+        const clone = section.cloneNode(true);
+        section.parentNode.insertBefore(clone, section.nextSibling);
+        triggerAutoSave();
+        showSuccess('Section duplicated');
+    }
+
+    function deleteSection(button) {
+        if (confirm('Are you sure you want to delete this section?')) {
+            const section = button.closest('.curriculum-section');
+            section.remove();
+            triggerAutoSave();
+        }
+    }
+
+    function editLecture(sectionIndex, lectureIndex) {
+        alert('Edit lecture details');
+    }
+
+    function deleteLecture(sectionIndex, lectureIndex) {
+        if (confirm('Delete this lecture?')) {
+            const lecture = event.currentTarget.closest('.lecture-item');
+            lecture.remove();
+            triggerAutoSave();
+        }
+    }
+
+    function addQuiz() {
+        alert('Add quiz to course');
+    }
+
+    function addAssignment() {
+        alert('Add assignment to course');
+    }
+
+    function addResource() {
+        alert('Add resource to course');
+    }
+
+    // Pricing toggle
+    document.querySelectorAll('input[name="pricing"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('priceField').style.display =
+                this.value === 'paid' ? 'block' : 'none';
+            triggerAutoSave();
+        });
+    });
+
+    // Media functions
+    document.getElementById('thumbnailInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('thumbnailPreview').style.backgroundImage = `url(${e.target.result})`;
+                document.getElementById('thumbnailPreview').innerHTML = '';
+            };
+            reader.readAsDataURL(file);
+            triggerAutoSave();
+        }
+    });
+
+    function previewVideo() {
+        const url = document.getElementById('promoVideo').value;
+        if (url) {
+            window.open(url, '_blank');
+        }
+    }
+
+    // Course actions
+    async function saveCourse() {
+        const btn = document.getElementById('saveBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-arrow-clockwise spin"></i> Saving...';
+        btn.disabled = true;
+
+        try {
+            // Gather form data
+            const courseData = {
+                title: document.getElementById('courseTitleInput').value,
+                subtitle: document.getElementById('courseSubtitle').value,
+                description: document.getElementById('courseDescription').value,
+                category: document.getElementById('courseCategory').value,
+                level: document.getElementById('courseLevel').value,
+                duration: parseInt(document.getElementById('courseDuration').value) || 8,
+                effort: parseInt(document.getElementById('courseEffort').value) || 5,
+                tags: document.getElementById('courseTags').value.split(',').map(t => t.trim()).filter(t => t),
+                price: document.querySelector('input[name="pricing"]:checked').value === 'paid' ?
+                       parseFloat(document.getElementById('coursePrice').value) || 0 : 0,
+                thumbnail: document.getElementById('thumbnailPreview').style.backgroundImage.slice(5, -2),
+                promoVideo: document.getElementById('promoVideo').value,
+                allowDiscussions: document.getElementById('allowDiscussions').checked,
+                enableQA: document.getElementById('enableQA').checked,
+                isPublic: document.getElementById('publicCourse').checked,
+                requireApproval: document.getElementById('requireApproval').checked,
+                issueCertificate: document.getElementById('issueCertificate').checked
+            };
+
+            if (courseId) {
+                await window.apiClient.updateCourse(courseId, courseData);
+                showSuccess('Course updated successfully');
+            } else {
+                const newCourse = await window.apiClient.createCourse(courseData);
+                courseId = newCourse.id;
+                showSuccess('Course created successfully');
+            }
+
+            updateSaveStatus('saved');
+
+        } catch (error) {
+            showError('Failed to save course: ' + error.message);
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    function previewCourse() {
+        if (courseId) {
+            window.open(`/public/courses/${courseId}`, '_blank');
+        } else {
+            alert('Please save the course first before previewing');
+        }
+    }
+
+    async function deleteCourse() {
+        if (!courseId) {
+            window.location.href = '/instructor/courses';
+            return;
+        }
+
+        if (confirm('Are you absolutely sure you want to delete this course? This action cannot be undone.')) {
+            try {
+                await window.apiClient.deleteCourse(courseId);
+                showSuccess('Course deleted successfully');
+                setTimeout(() => {
+                    window.location.href = '/instructor/courses';
+                }, 1500);
+            } catch (error) {
+                showError('Failed to delete course: ' + error.message);
+            }
+        }
+    }
+
+    // Auto-save
+    function initializeAutoSave() {
+        document.querySelectorAll('input, textarea, select').forEach(element => {
+            element.addEventListener('input', triggerAutoSave);
+        });
+    }
+
+    function triggerAutoSave() {
+        const saveStatus = document.getElementById('saveStatus');
+        saveStatus.innerHTML = '<i class="bi bi-arrow-clockwise spin"></i> <span>Saving changes...</span>';
+
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(() => {
+            updateSaveStatus('saved');
+        }, 1000);
+    }
+
+    function updateSaveStatus(status) {
+        const saveStatus = document.getElementById('saveStatus');
+        if (status === 'saved') {
+            saveStatus.innerHTML = '<i class="bi bi-check-circle"></i> <span>All changes saved</span>';
+        } else if (status === 'error') {
+            saveStatus.innerHTML = '<i class="bi bi-exclamation-circle" style="color: #dc3545;"></i> <span>Error saving changes</span>';
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showError(message) {
+        document.getElementById('errorMessage').textContent = message;
+        document.getElementById('errorAlert').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('errorAlert').style.display = 'none';
+        }, 5000);
+    }
+
+    function showSuccess(message) {
+        document.getElementById('successMessage').textContent = message;
+        document.getElementById('successAlert').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('successAlert').style.display = 'none';
+        }, 3000);
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('active');
+    });
+</script>
+</body>
+</html>

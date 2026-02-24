@@ -1,0 +1,146 @@
+/* Main Styles */
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #858796;
+    --success-color: #1cc88a;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --light-color: #f8f9fc;
+    --dark-color: #5a5c69;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fc;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    background-color: #fff;
+}
+
+.sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: static;
+        height: auto;
+        padding-top: 0;
+    }
+
+    .sidebar-sticky {
+        height: auto;
+    }
+
+    .card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Cards */
+.card {
+    border: 1px solid #e3e6f0;
+    border-radius: .35rem;
+    box-shadow: 0 .15rem 1.75rem 0 rgba(58, 59, 69, .15);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+    font-weight: 700;
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: #bac8f3;
+    box-shadow: 0 0 0 .2rem rgba(78, 115, 223, .25);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+}
+
+/* Progress bars */
+.progress {
+    height: .75rem;
+    border-radius: .375rem;
+}
+
+/* Course Cards */
+.course-card {
+    transition: transform .2s;
+    height: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+}
+
+.course-thumbnail {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Dashboard Stats */
+.stat-card {
+    border-left: .25rem solid;
+}
+
+.stat-card.bg-primary {
+    border-left-color: #4e73df;
+}
+
+.stat-card.bg-success {
+    border-left-color: #1cc88a;
+}
+
+.stat-card.bg-warning {
+    border-left-color: #f6c23e;
+}
+
+.stat-card.bg-info {
+    border-left-color: #36b9cc;
+}
+
+/* Loading Spinner */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: .35rem;
+}
+
+/* Table */
+.table-hover tbody tr:hover {
+    background-color: rgba(78, 115, 223, .05);
+}

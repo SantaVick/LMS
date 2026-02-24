@@ -1,0 +1,17 @@
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  application:
+    name: frontend-server
+  main:
+    allow-bean-definition-overriding: true
+
+  thymeleaf:
+    cache: false
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    reactor.netty.http.server: DEBUG

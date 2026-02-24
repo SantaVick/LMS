@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Python Programming - LearnHub'">Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="icon" th:href="@{/images/favicon.ico}" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .course-hero {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .enrollment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .free-badge {
+            background: #1cc88a;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="main-header">
+    <div class="header-container">
+        <a th:href="@{/}" class="logo">
+            <div class="logo-icon">LMS</div>
+            <span>LearnHub</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a th:href="@{/}" class="nav-link">Home</a>
+            <a th:href="@{/public/courses}" class="nav-link">Courses</a>
+            <a th:href="@{/public/about}" class="nav-link">About</a>
+
+            <div class="auth-buttons">
+                <a th:href="@{/auth/login}" class="btn btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a th:href="@{/public/email-capture}" class="btn btn-signup">
+                    <i class="bi bi-person-plus"></i> Sign Up
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Course Hero -->
+<section class="course-hero">
+    <div class="container">
+        <nav style="margin-bottom: 2rem;">
+            <a th:href="@{/}" style="color: rgba(255,255,255,0.8); text-decoration: none;">Home</a>
+            <span style="color: rgba(255,255,255,0.8); margin: 0 0.5rem;">/</span>
+            <a th:href="@{/public/courses}" style="color: rgba(255,255,255,0.8); text-decoration: none;">Courses</a>
+            <span style="color: rgba(255,255,255,0.8); margin: 0 0.5rem;">/</span>
+            <span style="color: white;">Python Programming</span>
+        </nav>
+
+        <div style="max-width: 800px;">
+            <div class="free-badge">FREE COURSE</div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Python Programming Masterclass</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9; margin-bottom: 1.5rem;">
+                Master Python from scratch with hands-on projects and real-world applications. Perfect for beginners.
+            </p>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="bi bi-clock" style="font-size: 1.25rem;"></i>
+                    <span>8 weeks</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="bi bi-person" style="font-size: 1.25rem;"></i>
+                    <span>Self-paced</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="bi bi-star-fill" style="color: #ffd700;"></i>
+                    <span>4.8 (1,234 reviews)</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="bi bi-people" style="font-size: 1.25rem;"></i>
+                    <span>5,234 enrolled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Course Content -->
+<section class="container" style="padding: 4rem 0;">
+    <div class="row" style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+        <!-- Left Column - Course Details -->
+        <div>
+            <!-- What You'll Learn -->
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">What You'll Learn</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>Python syntax and fundamentals</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>Object-oriented programming</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>Data structures and algorithms</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>File handling and databases</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>Web scraping with BeautifulSoup</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <i class="bi bi-check-circle-fill" style="color: var(--primary-color); font-size: 1.25rem;"></i>
+                        <span>Building real-world projects</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Description -->
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Course Description</h2>
+                <p style="line-height: 1.8; color: var(--text-dark); margin-bottom: 1.5rem;">
+                    This comprehensive Python programming course is designed for absolute beginners who want to learn
+                    Python from scratch and build a strong foundation in programming. You'll start with the basics
+                    and gradually progress to more advanced concepts.
+                </p>
+                <p style="line-height: 1.8; color: var(--text-dark);">
+                    Throughout the course, you'll work on practical projects that simulate real-world scenarios,
+                    giving you hands-on experience that you can apply immediately. By the end of this course,
+                    you'll be able to write Python programs, automate tasks, analyze data, and even build simple
+                    web applications.
+                </p>
+            </div>
+
+            <!-- Course Curriculum -->
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Course Curriculum</h2>
+                <div style="padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1.25rem; margin: 0;">Module 1: Python Fundamentals</h3>
+                        <span style="color: var(--text-light);">4 lessons • 2 hours</span>
+                    </div>
+                    <ul style="color: var(--text-light); padding-left: 1.5rem;">
+                        <li>Introduction to Python</li>
+                        <li>Variables and Data Types</li>
+                        <li>Basic Operators</li>
+                        <li>Input and Output</li>
+                    </ul>
+                </div>
+
+                <div style="padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1.25rem; margin: 0;">Module 2: Control Structures</h3>
+                        <span style="color: var(--text-light);">5 lessons • 3 hours</span>
+                    </div>
+                    <ul style="color: var(--text-light); padding-left: 1.5rem;">
+                        <li>Conditional Statements</li>
+                        <li>Loops and Iterations</li>
+                        <li>Break and Continue</li>
+                        <li>Nested Loops</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Instructor -->
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Meet Your Instructor</h2>
+                <div style="display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem; background: white; border-radius: 15px; border: 1px solid var(--border-color);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Dr. Sarah Johnson</h3>
+                        <p style="color: var(--text-light); margin-bottom: 0.75rem;">
+                            Senior Software Engineer with 10+ years of experience in Python development and teaching.
+                        </p>
+                        <div style="display: flex; gap: 1rem; color: var(--text-light);">
+                            <span><i class="bi bi-star-fill" style="color: #ffd700;"></i> 4.8 Instructor Rating</span>
+                            <span><i class="bi bi-people"></i> 5,234 Students</span>
+                            <span><i class="bi bi-play-circle"></i> 8 Courses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Enrollment Card -->
+        <div>
+            <div class="enrollment-card">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div class="free-badge" style="margin-bottom: 1.5rem;">FREE ENROLLMENT</div>
+                    <div style="font-size: 1.1rem; color: var(--text-light);">
+                        No credit card required. Start learning today!
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--text-dark);">This course includes:</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-play-circle-fill" style="color: var(--primary-color);"></i>
+                            <span>40 hours of video content</span>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-file-earmark-text" style="color: var(--primary-color);"></i>
+                            <span>Downloadable resources</span>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-laptop" style="color: var(--primary-color);"></i>
+                            <span>Coding exercises</span>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-award" style="color: var(--primary-color);"></i>
+                            <span>Certificate of completion</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-clock-history" style="color: var(--primary-color);"></i>
+                            <span>Full lifetime access</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a th:href="@{/auth/login}" class="btn-primary" style="text-align: center;">
+                        <i class="bi bi-box-arrow-in-right"></i> Login to Enroll
+                    </a>
+                    <a th:href="@{/public/email-capture}" class="btn-secondary" style="text-align: center;">
+                        <i class="bi bi-person-plus"></i> Sign Up & Enroll Free
+                    </a>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+                    <small style="color: var(--text-light);">
+                        <i class="bi bi-people"></i> Join 5,234 students already learning
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>LearnHub</h3>
+            <p>Empowering learners worldwide with quality education and innovative technology.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/public/courses}">Courses</a></li>
+                <li><a th:href="@{/public/about}">About Us</a></li>
+                <li><a th:href="@{/public/contact}">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Support</h3>
+            <ul class="footer-links">
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Contact Support</a></li>
+                <li><a href="#">Community</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+                <li><i class="bi bi-envelope"></i> info@learnhub.edu</li>
+                <li><i class="bi bi-phone"></i> (555) 123-4567</li>
+                <li><i class="bi bi-geo-alt"></i> 123 Education St</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2024 LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-links') && !e.target.closest('.mobile-menu-btn')) {
+            navLinks.classList.remove('active');
+        }
+    });
+
+    // Login button functionality
+    document.querySelectorAll('.btn-login').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = '/oauth2/authorization/keycloak';
+        });
+    });
+</script>
+</body>
+</html>
